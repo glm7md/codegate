@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root { --ink: #17251e; --muted: #65716a; --paper: #f7f8f2; --green: #c9fa73; --line: #dce2d7; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.grid-paper {
+  background-image: linear-gradient(to right, rgba(23,37,30,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,37,30,.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.code-lines { background: repeating-linear-gradient(to bottom, transparent 0 22px, rgba(255,255,255,.07) 22px 23px); }

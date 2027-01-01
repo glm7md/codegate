@@ -1,0 +1,31 @@
+thresholds:
+  cyclomatic: 10
+  cognitive: 15
+ignorePatterns:
+  - node_modules
+  - dist
+  - build
+  - lib
+  - .git
+  - coverage
+  - .next
+  - out
+  - '*.config.*'
+  - '*.test.*'
+  - '*.spec.*'
+  - '*.d.ts'
+extensions:
+  - .js
+  - .ts
+  - .jsx
+  - .tsx
+  - .mjs
+  - .cjs
+entryPoints: []
+output:
+  format: json
+  includeDetails: true
+githubAction:
+  failOnThreshold: true
+  commentOnPR: true
+  annotateCode: true

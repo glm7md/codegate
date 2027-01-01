@@ -1,0 +1,2 @@
+summary=22 files, 104 functions, 11 files over thresholds, 0 dependency cycles.
+sarif-file=C:\Users\glm7md\Documents\deepseek-harness\default-workspace\codegate\.npm-cache\codegate-results.sarif

@@ -1,0 +1,1086 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeGate",
+          "version": "0.0.0",
+          "informationUri": "https://github.com/glm7md/codegate",
+          "rules": [
+            {
+              "id": "cyclomatic-complexity",
+              "name": "Cyclomatic Complexity",
+              "shortDescription": {
+                "text": "Function exceeds cyclomatic complexity threshold"
+              },
+              "fullDescription": {
+                "text": "Cyclomatic complexity measures the number of linearly independent paths through a function. High complexity indicates code that is difficult to test and maintain."
+              },
+              "help": {
+                "text": "Consider refactoring into smaller functions.",
+                "markdown": "Consider refactoring into smaller functions."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "cognitive-complexity",
+              "name": "Cognitive Complexity",
+              "shortDescription": {
+                "text": "Function exceeds cognitive complexity threshold"
+              },
+              "fullDescription": {
+                "text": "Cognitive complexity measures how difficult code is to understand. It penalizes nesting, recursion, and complex control flow."
+              },
+              "help": {
+                "text": "Reduce nesting, extract methods, simplify conditions.",
+                "markdown": "Reduce nesting, extract methods, simplify conditions."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "circular-dependency",
+              "name": "Circular Dependency",
+              "shortDescription": {
+                "text": "Circular dependency detected between modules"
+              },
+              "fullDescription": {
+                "text": "Circular dependencies make code harder to understand, test, and maintain. They can also cause runtime issues."
+              },
+              "help": {
+                "text": "Extract shared code to a separate module or use dependency inversion.",
+                "markdown": "Extract shared code to a separate module or use dependency inversion."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "dead-code",
+              "name": "Dead Code",
+              "shortDescription": {
+                "text": "Unused export or unreachable file detected"
+              },
+              "fullDescription": {
+                "text": "Dead code increases bundle size and maintenance burden without providing value."
+              },
+              "help": {
+                "text": "Remove unused exports or delete unreachable files.",
+                "markdown": "Remove unused exports or delete unreachable files."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'main' has cyclomatic complexity 35 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/action/src/index.ts"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 0,
+                  "endLine": 210,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 35,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'main' has cognitive complexity 71 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/action/src/index.ts"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 0,
+                  "endLine": 210,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 71,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'analyze' has cyclomatic complexity 19 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/cli/src/index.ts"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 0,
+                  "endLine": 101,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 19,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'analyze' has cognitive complexity 41 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/cli/src/index.ts"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 0,
+                  "endLine": 101,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 41,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'loadConfig' has cognitive complexity 16 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/config/src/index.ts"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 7,
+                  "endLine": 115,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 16,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'analyzeProject' has cyclomatic complexity 14 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/analyze.ts"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 7,
+                  "endLine": 179,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 14,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'analyzeProject' has cognitive complexity 42 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/analyze.ts"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 7,
+                  "endLine": 179,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 42,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'walk' has cognitive complexity 16 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/analyze.ts"
+                },
+                "region": {
+                  "startLine": 188,
+                  "startColumn": 2,
+                  "endLine": 207,
+                  "endColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 16,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCognitiveComplexityPerFunction' has cyclomatic complexity 25 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cognitive.ts"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 7,
+                  "endLine": 199,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 25,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCognitiveComplexityPerFunction' has cognitive complexity 78 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cognitive.ts"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 7,
+                  "endLine": 199,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 78,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCyclomaticComplexity' has cyclomatic complexity 17 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cyclomatic.ts"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 7,
+                  "endLine": 149,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 17,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCyclomaticComplexityPerFunction' has cyclomatic complexity 15 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cyclomatic.ts"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 7,
+                  "endLine": 225,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 15,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'isExported' has cognitive complexity 16 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cyclomatic.ts"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 0,
+                  "endLine": 74,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 16,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCyclomaticComplexity' has cognitive complexity 32 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cyclomatic.ts"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 7,
+                  "endLine": 149,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 32,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'calculateCyclomaticComplexityPerFunction' has cognitive complexity 35 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/complexity/cyclomatic.ts"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 7,
+                  "endLine": 225,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 35,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findDeadCode' has cyclomatic complexity 29 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dead-code.ts"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 7,
+                  "endLine": 89,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 29,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findDeadCodeSpecifierLevel' has cyclomatic complexity 37 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dead-code.ts"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 7,
+                  "endLine": 187,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 37,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findDeadCode' has cognitive complexity 84 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dead-code.ts"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 7,
+                  "endLine": 89,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 84,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findDeadCodeSpecifierLevel' has cognitive complexity 108 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dead-code.ts"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 7,
+                  "endLine": 187,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 108,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'buildDependencyGraph' has cyclomatic complexity 13 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 7,
+                  "endLine": 135,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 13,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'parseModule' has cyclomatic complexity 28 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 0,
+                  "endLine": 242,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 28,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'handleDeclaration' has cyclomatic complexity 11 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 244,
+                  "startColumn": 0,
+                  "endLine": 262,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 11,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'resolveSourcePath' has cyclomatic complexity 12 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 0,
+                  "endLine": 335,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 12,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'getWorkspacePackages' has cyclomatic complexity 16 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 337,
+                  "startColumn": 0,
+                  "endLine": 376,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 16,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findEntryPoints' has cyclomatic complexity 13 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 423,
+                  "startColumn": 0,
+                  "endLine": 453,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 13,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findSourceFiles' has cognitive complexity 32 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 2,
+                  "endLine": 71,
+                  "endColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 32,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'buildDependencyGraph' has cognitive complexity 31 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 7,
+                  "endLine": 135,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 31,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'parseModule' has cognitive complexity 121 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 0,
+                  "endLine": 242,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 121,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'handleDeclaration' has cognitive complexity 33 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 244,
+                  "startColumn": 0,
+                  "endLine": 262,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 33,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'resolveSourcePath' has cognitive complexity 22 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 0,
+                  "endLine": 335,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 22,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'getWorkspacePackages' has cognitive complexity 45 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 337,
+                  "startColumn": 0,
+                  "endLine": 376,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 45,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'dfs' has cognitive complexity 21 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 387,
+                  "startColumn": 2,
+                  "endLine": 412,
+                  "endColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 21,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'findEntryPoints' has cognitive complexity 29 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/graph/dependency-graph.ts"
+                },
+                "region": {
+                  "startLine": 423,
+                  "startColumn": 0,
+                  "endLine": 453,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 29,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'generateMarkdownReport' has cyclomatic complexity 21 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reporters/src/markdown.ts"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 7,
+                  "endLine": 84,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 21,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'generateMarkdownReport' has cognitive complexity 39 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reporters/src/markdown.ts"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 7,
+                  "endLine": 84,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 39,
+            "threshold": 15
+          }
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'generateSarifReport' has cyclomatic complexity 13 (threshold: 10)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reporters/src/sarif.ts"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 7,
+                  "endLine": 221,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 13,
+            "threshold": 10
+          }
+        },
+        {
+          "ruleId": "cognitive-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function 'generateSarifReport' has cognitive complexity 22 (threshold: 15)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reporters/src/sarif.ts"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 7,
+                  "endLine": 221,
+                  "endColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "warning",
+            "complexity": 22,
+            "threshold": 15
+          }
+        }
+      ]
+    }
+  ]
+}

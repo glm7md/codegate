@@ -1,0 +1,38 @@
+{
+  "name": "@codegate/cli",
+  "version": "0.1.0",
+  "description": "Local and CI code quality analysis with CodeGate",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "bin": {
+    "codegate": "./dist/index.js"
+  },
+  "files": ["dist", "README.md"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/glm7md/codegate.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run --passWithNoTests",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@codegate/config": "^0.1.0",
+    "@codegate/core": "^0.1.0",
+    "@codegate/reporters": "^0.1.0",
+    "commander": "^15.1.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0",
+    "@types/js-yaml": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,1 @@
+& "C:\Program Files\nodejs\node.exe" "C:\Users\glm7md\Documents\deepseek-harness\default-workspace\codegate\packages\core\node_modules\vitest\vitest.mjs" run
