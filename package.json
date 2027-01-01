@@ -2,14 +2,15 @@
   "name": "codegate",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "npm@10.9.0",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
-    "lint": "npm run lint --workspaces",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
     "dev:landing": "npm --prefix landing run dev",
     "build:landing": "npm --prefix landing run build",
     "format": "prettier --write \"**/*.{ts,json,md}\""
@@ -21,7 +22,8 @@
     "eslint": "^8.57.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "turbo": "^2.0.0"
   },
   "engines": {
     "node": ">=20.0.0"

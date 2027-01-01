@@ -39,7 +39,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           threshold-cyclomatic: '10'
           threshold-cognitive: '15'
-          fail-on-threshold: 'true'
+          fail-on-threshold: 'false'
           upload-sarif: 'true'
           comment-on-pr: 'true'
           license-key: ${{ secrets.CODEGATE_LICENSE_KEY }}

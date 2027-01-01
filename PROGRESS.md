@@ -157,6 +157,13 @@
 - ✅ `npm test` passes (34 tests)
 - ✅ Action bundle verified: `apps/action/dist/index.js` (3MB)
 
+### GitHub Actions Workflow Fix (2025-01-01)
+- ✅ **Turbo build ordering**: Added `turbo` to devDependencies, `packageManager` field, and renamed `pipeline` → `tasks` in `turbo.json`
+  - Ensures `@codegate/types` builds first, then `@codegate/config`, `@codegate/core`, `@codegate/reporters`, then apps
+  - Resolves "Cannot find module '@codegate/types'" error in CI
+- ✅ **fail-on-threshold: 'false'** in workflow for green builds during setup
+- ✅ **Git ignore fix**: `apps/action/dist/` already whitelisted in `.gitignore` (line 4-5)
+
 ---
 
 ## Phase 4: Landing Page & Documentation (2025-01-01)

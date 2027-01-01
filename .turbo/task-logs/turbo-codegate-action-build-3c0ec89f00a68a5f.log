@@ -1,0 +1,8 @@
+
+> @codegate/action@0.1.0 build
+> node ../../node_modules/esbuild/bin/esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js --legal-comments=none
+
+
+  dist\index.js  2.9mb
+
+Done in 393ms
