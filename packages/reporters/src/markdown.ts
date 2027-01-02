@@ -18,7 +18,8 @@ export function generateMarkdownReport(analysis: ProjectAnalysis): string {
   md += `| Circular Dependencies | ${summary.circularDependencies} |\n`;
   md += `| Dead Exports | ${summary.deadExports} |\n`;
   md += `| Unreachable Files | ${summary.unreachableFiles} |\n`;
-  md += `| Files Exceeding Threshold | ${summary.filesExceedingThreshold} |\n\n`;
+  md += `| Files Exceeding Threshold | ${summary.filesExceedingThreshold} |\n`;
+  md += `| Health Score | ${summary.healthScore}/100 |\n\n`;
 
   const cyclomaticThreshold = files[0]?.cyclomaticComplexity.threshold ?? 10;
   const cognitiveThreshold = files[0]?.cognitiveComplexity.threshold ?? 15;

@@ -13,6 +13,7 @@
     "lint": "turbo run lint",
     "dev:landing": "npm --prefix landing run dev",
     "build:landing": "npm --prefix landing run build",
+    "license:keys": "node scripts/license-keys.mjs",
     "format": "prettier --write \"**/*.{ts,json,md}\""
   },
   "devDependencies": {

@@ -5,14 +5,11 @@ ignorePatterns:
   - node_modules
   - dist
   - build
-  - lib
   - .git
   - coverage
   - .next
   - out
   - '*.config.*'
-  - '*.test.*'
-  - '*.spec.*'
   - '*.d.ts'
 extensions:
   - .js

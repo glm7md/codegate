@@ -36,11 +36,11 @@ inputs:
     description: Add or update a CodeGate summary comment on pull requests
     required: false
     default: 'true'
-  license-key:
-    description: Lemon Squeezy license key for private repositories; pass as a secret
+  since:
+    description: Git ref used as the ratchet baseline; pull requests default to their base branch
     required: false
-  license-product-id:
-    description: Lemon Squeezy product ID used to verify private repository licenses
+  license-key:
+    description: Offline signed license key for private repositories
     required: false
 outputs:
   summary:

@@ -99,8 +99,19 @@ export interface ProjectAnalysis {
   files: FileAnalysis[];
   graph: DependencyGraph;
   deadCode: DeadCodeResult;
+  findings: Finding[];
   summary: ProjectSummary;
   timestamp: string;
+}
+
+export interface Finding {
+  ruleId: 'complexity-cyclomatic' | 'complexity-cognitive' | 'circular-dependency' | 'unused-export' | 'unreachable-file';
+  file: string;
+  message: string;
+  confidence: number;
+  fingerprint: string;
+  metricValue?: number;
+  relatedFiles?: string[];
 }
 
 export interface ProjectSummary {
@@ -116,4 +127,5 @@ export interface ProjectSummary {
   deadExports: number;
   unreachableFiles: number;
   filesExceedingThreshold: number;
+  healthScore: number;
 }

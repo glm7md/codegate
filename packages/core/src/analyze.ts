@@ -3,15 +3,14 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { resolve, relative, extname } from 'path';
 import {
-  calculateFileCyclomaticComplexity,
   calculateCyclomaticComplexityPerFunction,
-  calculateFileCognitiveComplexity,
   calculateCognitiveComplexityPerFunction,
 } from './complexity';
 import {
   buildDependencyGraph,
   findDeadCode,
 } from './graph';
+import { calculateHealthScore, collectFindings } from './findings';
 import type {
   DependencyGraph,
   ProjectAnalysis,
@@ -45,7 +44,7 @@ export async function analyzeProject(options: AnalyzeOptions): Promise<ProjectAn
     rootDir,
     entryPoints = [],
     thresholds = DEFAULT_THRESHOLDS,
-    ignorePatterns = ['node_modules', 'dist', 'build', 'lib', '.git', 'coverage', '.next', 'out'],
+    ignorePatterns = ['node_modules', 'dist', 'build', '.git', 'coverage', '.next', 'out'],
     extensions = EXTENSIONS,
   } = options;
   const effectiveThresholds = {
@@ -72,10 +71,9 @@ export async function analyzeProject(options: AnalyzeOptions): Promise<ProjectAn
     totalLines += lines;
 
     const cyclomaticDetails = calculateCyclomaticComplexityPerFunction(code);
-    const fileCyclomatic = calculateFileCyclomaticComplexity(code);
-
     const cognitiveDetails = calculateCognitiveComplexityPerFunction(code);
-    const fileCognitive = calculateFileCognitiveComplexity(code);
+    const cyclomaticScore = cyclomaticDetails.reduce((max, detail) => Math.max(max, detail.complexity), 0);
+    const cognitiveScore = cognitiveDetails.reduce((max, detail) => Math.max(max, detail.cognitiveComplexity), 0);
 
     const functions: FunctionComplexity[] = [];
     const funcMap = new Map<string, { cyclomatic: number; cognitive: number }>();
@@ -124,16 +122,16 @@ export async function analyzeProject(options: AnalyzeOptions): Promise<ProjectAn
     const classes: ClassComplexity[] = [];
 
     const cyclomaticResult: ComplexityResult = {
-      score: fileCyclomatic,
+      score: cyclomaticScore,
       threshold: effectiveThresholds.cyclomatic,
-      exceeded: fileCyclomatic > effectiveThresholds.cyclomatic,
+      exceeded: cyclomaticDetails.some(detail => detail.complexity > effectiveThresholds.cyclomatic),
       details: cyclomaticDetails,
     };
 
     const cognitiveResult: ComplexityResult = {
-      score: fileCognitive,
+      score: cognitiveScore,
       threshold: effectiveThresholds.cognitive,
-      exceeded: fileCognitive > effectiveThresholds.cognitive,
+      exceeded: cognitiveDetails.some(detail => detail.cognitiveComplexity > effectiveThresholds.cognitive),
       details: cognitiveDetails,
     };
 
@@ -153,6 +151,7 @@ export async function analyzeProject(options: AnalyzeOptions): Promise<ProjectAn
 
   const graph = buildDependencyGraph(rootDir, entryPoints, extensions, ignorePatterns);
   const deadCode = findDeadCode(graph);
+  const findings = collectFindings(fileAnalyses, graph, deadCode);
 
   const summary: ProjectSummary = {
     totalFiles: files.length,
@@ -167,12 +166,14 @@ export async function analyzeProject(options: AnalyzeOptions): Promise<ProjectAn
     deadExports: deadCode.summary.unusedExports,
     unreachableFiles: deadCode.summary.unreachableFiles,
     filesExceedingThreshold,
+    healthScore: calculateHealthScore(findings),
   };
 
   return {
     files: fileAnalyses,
     graph,
     deadCode,
+    findings,
     summary,
     timestamp: new Date().toISOString(),
   };

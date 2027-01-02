@@ -92,3 +92,46 @@ describe('Workspace package resolution', () => {
     expect(graph.edges.get('packages/app/src/barrel.js')?.has('packages/core/src/index.ts')).toBe(true);
   });
 });
+
+describe('Automatic entry points and package exports', () => {
+  const testDir = join(process.cwd(), 'test-fixtures', 'automatic-entries');
+
+  beforeAll(() => {
+    rmSync(testDir, { recursive: true, force: true });
+    mkdirSync(join(testDir, 'tests'), { recursive: true });
+    mkdirSync(join(testDir, 'examples'), { recursive: true });
+    mkdirSync(join(testDir, 'benchmarks'), { recursive: true });
+    mkdirSync(join(testDir, 'scripts'), { recursive: true });
+    mkdirSync(join(testDir, '__tests__'), { recursive: true });
+    mkdirSync(join(testDir, 'test'), { recursive: true });
+    mkdirSync(join(testDir, 'nested-lib', 'src'), { recursive: true });
+    writeFileSync(join(testDir, 'app.ts'), "import { feature } from 'nested-lib/feature'; export const app = feature;");
+    for (const folder of ['test', 'tests', '__tests__', 'examples', 'benchmarks', 'scripts']) {
+      writeFileSync(join(testDir, folder, 'entry.ts'), 'export const run = 1;');
+    }
+    writeFileSync(join(testDir, 'nested-lib', 'package.json'), JSON.stringify({
+      name: 'nested-lib',
+      exports: { '.': './dist/index.js', './*': './dist/*.js' },
+    }));
+    writeFileSync(join(testDir, 'nested-lib', 'src', 'index.ts'), 'export const index = 1;');
+    writeFileSync(join(testDir, 'nested-lib', 'src', 'feature.ts'), 'export const feature = 1;');
+  });
+
+  afterAll(() => {
+    rmSync(testDir, { recursive: true, force: true });
+  });
+
+  it('treats test, example, benchmark, and script folders as entry points', () => {
+    const graph = buildDependencyGraph(testDir);
+    for (const folder of ['test', 'tests', '__tests__', 'examples', 'benchmarks', 'scripts']) {
+      expect(graph.entryPoints).toContain(`${folder}/entry.ts`);
+    }
+  });
+
+  it('maps nested package exports patterns from built files to src files', () => {
+    const graph = buildDependencyGraph(testDir);
+    expect(graph.entryPoints).toContain('nested-lib/src/index.ts');
+    expect(graph.entryPoints).toContain('nested-lib/src/feature.ts');
+    expect(graph.edges.get('app.ts')?.has('nested-lib/src/feature.ts')).toBe(true);
+  });
+});
