@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { generateKeyPairSync, sign } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadConfig, mergeConfig, validateLicenseKey } from '../src';
@@ -15,7 +16,6 @@ function writeConfig(contents: string): string {
 }
 
 afterEach(() => {
-  vi.unstubAllGlobals();
   for (const directory of tempDirectories.splice(0)) rmSync(directory, { recursive: true, force: true });
 });
 
@@ -25,6 +25,8 @@ describe('configuration', () => {
     expect(config.thresholds).toEqual({ cyclomatic: 7, cognitive: 15 });
     expect(config.entryPoints).toEqual(['src/index.ts']);
     expect(config.extensions).toContain('.tsx');
+    expect(config.ignorePatterns).not.toContain('*.test.*');
+    expect(config.ignorePatterns).not.toContain('*.spec.*');
   });
 
   it('rejects malformed values with the file path in its error', () => {
@@ -38,31 +40,33 @@ describe('configuration', () => {
   });
 });
 
-describe('Lemon Squeezy license validation', () => {
-  it('accepts an active license for the configured product', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ valid: true, meta: { product_id: 42 } }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
+describe('offline signed license validation', () => {
+  const keys = generateKeyPairSync('ed25519');
 
-    await expect(validateLicenseKey('private-test-key', 42)).resolves.toEqual({ valid: true, productId: 42 });
-    const call = fetchMock.mock.calls[0];
-    expect(String(call?.[0])).toBe('https://api.lemonsqueezy.com/v1/licenses/validate');
-    expect(call?.[1]).toMatchObject({ method: 'POST' });
+  function makeLicense(payload: Record<string, unknown>): string {
+    const payloadPart = Buffer.from(JSON.stringify({ version: 1, id: 'license-1', ...payload })).toString('base64url');
+    const signature = sign(null, Buffer.from(payloadPart), keys.privateKey).toString('base64url');
+    return `${payloadPart}.${signature}`;
+  }
+
+  it('validates a signed key for the matching repository without network access', () => {
+    const key = makeLicense({ repo: 'team/project' });
+    expect(validateLicenseKey(key, keys.publicKey.export({ type: 'spki', format: 'pem' }).toString(), 'team/project'))
+      .toMatchObject({ valid: true, id: 'license-1' });
   });
 
-  it('rejects a key from a different product', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ valid: true, meta: { product_id: 43 } }),
-    }));
+  it('rejects a key scoped to another repository', () => {
+    const key = makeLicense({ repo: 'team/other' });
+    expect(validateLicenseKey(key, keys.publicKey.export({ type: 'spki', format: 'pem' }).toString(), 'team/project'))
+      .toMatchObject({ valid: false, reason: 'License is for a different repository.' });
+  });
 
-    await expect(validateLicenseKey('private-test-key', 42)).resolves.toMatchObject({
-      valid: false,
-      reason: 'License key belongs to a different product.',
-    });
+  it('rejects modified and expired licenses', () => {
+    const key = makeLicense({ expiresAt: '2020-01-01T00:00:00.000Z' });
+    const [payload, signature] = key.split('.');
+    const changedKey = `${payload}.${`${signature}x`}`;
+    const publicKey = keys.publicKey.export({ type: 'spki', format: 'pem' }).toString();
+    expect(validateLicenseKey(changedKey, publicKey).valid).toBe(false);
+    expect(validateLicenseKey(key, publicKey)).toMatchObject({ valid: false, reason: 'License has expired.' });
   });
 });

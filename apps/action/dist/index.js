@@ -13030,7 +13030,7 @@ var require_fetch = __commonJS({
         this.emit("terminated", error);
       }
     };
-    function fetch2(input2, init = {}) {
+    function fetch(input2, init = {}) {
       webidl.argumentLengthCheck(arguments, 1, { header: "globalThis.fetch" });
       const p = createDeferredPromise();
       let requestObject;
@@ -13960,7 +13960,7 @@ var require_fetch = __commonJS({
       }
     }
     module2.exports = {
-      fetch: fetch2,
+      fetch,
       Fetch,
       fetching,
       finalizeAndReportTiming
@@ -17216,7 +17216,7 @@ var require_undici = __commonJS({
     module2.exports.getGlobalDispatcher = getGlobalDispatcher;
     if (util.nodeMajor > 16 || util.nodeMajor === 16 && util.nodeMinor >= 8) {
       let fetchImpl = null;
-      module2.exports.fetch = async function fetch2(resource) {
+      module2.exports.fetch = async function fetch(resource) {
         if (!fetchImpl) {
           fetchImpl = require_fetch().fetch;
         }
@@ -20692,16 +20692,16 @@ var require_dist_node5 = __commonJS({
       let headers = {};
       let status;
       let url;
-      let { fetch: fetch2 } = globalThis;
+      let { fetch } = globalThis;
       if ((_b = requestOptions.request) == null ? void 0 : _b.fetch) {
-        fetch2 = requestOptions.request.fetch;
+        fetch = requestOptions.request.fetch;
       }
-      if (!fetch2) {
+      if (!fetch) {
         throw new Error(
           "fetch is not set. Please pass a fetch implementation as new Octokit({ request: { fetch }}). Learn more at https://github.com/octokit/octokit.js/#fetch-missing"
         );
       }
-      return fetch2(requestOptions.url, {
+      return fetch(requestOptions.url, {
         method: requestOptions.method,
         body: requestOptions.body,
         redirect: (_c = requestOptions.request) == null ? void 0 : _c.redirect,
@@ -23861,9 +23861,9 @@ var require_github = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/helpers/util.cjs
+// ../../node_modules/zod/v3/helpers/util.cjs
 var require_util8 = __commonJS({
-  "../../packages/config/node_modules/zod/v3/helpers/util.cjs"(exports2) {
+  "../../node_modules/zod/v3/helpers/util.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getParsedType = exports2.ZodParsedType = exports2.objectUtil = exports2.util = void 0;
@@ -24003,9 +24003,9 @@ var require_util8 = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/ZodError.cjs
+// ../../node_modules/zod/v3/ZodError.cjs
 var require_ZodError = __commonJS({
-  "../../packages/config/node_modules/zod/v3/ZodError.cjs"(exports2) {
+  "../../node_modules/zod/v3/ZodError.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ZodError = exports2.quotelessJson = exports2.ZodIssueCode = void 0;
@@ -24131,9 +24131,9 @@ var require_ZodError = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/locales/en.cjs
+// ../../node_modules/zod/v3/locales/en.cjs
 var require_en = __commonJS({
-  "../../packages/config/node_modules/zod/v3/locales/en.cjs"(exports2) {
+  "../../node_modules/zod/v3/locales/en.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ZodError_js_1 = require_ZodError();
@@ -24242,9 +24242,9 @@ var require_en = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/errors.cjs
+// ../../node_modules/zod/v3/errors.cjs
 var require_errors2 = __commonJS({
-  "../../packages/config/node_modules/zod/v3/errors.cjs"(exports2) {
+  "../../node_modules/zod/v3/errors.cjs"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -24265,9 +24265,9 @@ var require_errors2 = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/helpers/parseUtil.cjs
+// ../../node_modules/zod/v3/helpers/parseUtil.cjs
 var require_parseUtil = __commonJS({
-  "../../packages/config/node_modules/zod/v3/helpers/parseUtil.cjs"(exports2) {
+  "../../node_modules/zod/v3/helpers/parseUtil.cjs"(exports2) {
     "use strict";
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -24396,17 +24396,17 @@ var require_parseUtil = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/helpers/typeAliases.cjs
+// ../../node_modules/zod/v3/helpers/typeAliases.cjs
 var require_typeAliases = __commonJS({
-  "../../packages/config/node_modules/zod/v3/helpers/typeAliases.cjs"(exports2) {
+  "../../node_modules/zod/v3/helpers/typeAliases.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/helpers/errorUtil.cjs
+// ../../node_modules/zod/v3/helpers/errorUtil.cjs
 var require_errorUtil = __commonJS({
-  "../../packages/config/node_modules/zod/v3/helpers/errorUtil.cjs"(exports2) {
+  "../../node_modules/zod/v3/helpers/errorUtil.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.errorUtil = void 0;
@@ -24418,9 +24418,9 @@ var require_errorUtil = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/types.cjs
+// ../../node_modules/zod/v3/types.cjs
 var require_types = __commonJS({
-  "../../packages/config/node_modules/zod/v3/types.cjs"(exports2) {
+  "../../node_modules/zod/v3/types.cjs"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.discriminatedUnion = exports2.date = exports2.boolean = exports2.bigint = exports2.array = exports2.any = exports2.coerce = exports2.ZodFirstPartyTypeKind = exports2.late = exports2.ZodSchema = exports2.Schema = exports2.ZodReadonly = exports2.ZodPipeline = exports2.ZodBranded = exports2.BRAND = exports2.ZodNaN = exports2.ZodCatch = exports2.ZodDefault = exports2.ZodNullable = exports2.ZodOptional = exports2.ZodTransformer = exports2.ZodEffects = exports2.ZodPromise = exports2.ZodNativeEnum = exports2.ZodEnum = exports2.ZodLiteral = exports2.ZodLazy = exports2.ZodFunction = exports2.ZodSet = exports2.ZodMap = exports2.ZodRecord = exports2.ZodTuple = exports2.ZodIntersection = exports2.ZodDiscriminatedUnion = exports2.ZodUnion = exports2.ZodObject = exports2.ZodArray = exports2.ZodVoid = exports2.ZodNever = exports2.ZodUnknown = exports2.ZodAny = exports2.ZodNull = exports2.ZodUndefined = exports2.ZodSymbol = exports2.ZodDate = exports2.ZodBoolean = exports2.ZodBigInt = exports2.ZodNumber = exports2.ZodString = exports2.ZodType = void 0;
@@ -27960,9 +27960,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/v3/external.cjs
+// ../../node_modules/zod/v3/external.cjs
 var require_external = __commonJS({
-  "../../packages/config/node_modules/zod/v3/external.cjs"(exports2) {
+  "../../node_modules/zod/v3/external.cjs"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -27990,9 +27990,9 @@ var require_external = __commonJS({
   }
 });
 
-// ../../packages/config/node_modules/zod/index.cjs
+// ../../node_modules/zod/index.cjs
 var require_zod = __commonJS({
-  "../../packages/config/node_modules/zod/index.cjs"(exports2) {
+  "../../node_modules/zod/index.cjs"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -31097,19 +31097,57 @@ var require_js_yaml = __commonJS({
   }
 });
 
+// ../../packages/config/dist/license.js
+var require_license = __commonJS({
+  "../../packages/config/dist/license.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.validateLicenseKey = validateLicenseKey2;
+    var node_crypto_1 = require("node:crypto");
+    function validateLicenseKey2(licenseKey, publicKey, expectedRepository, now = /* @__PURE__ */ new Date()) {
+      try {
+        const [payloadPart, signaturePart, extra] = licenseKey.split(".");
+        if (!payloadPart || !signaturePart || extra !== void 0) {
+          return { valid: false, reason: "License key format is invalid." };
+        }
+        const signature = Buffer.from(signaturePart, "base64url");
+        const isValidSignature = (0, node_crypto_1.verify)(null, Buffer.from(payloadPart, "ascii"), publicKey.replaceAll("\\n", "\n"), signature);
+        if (!isValidSignature)
+          return { valid: false, reason: "License signature is invalid." };
+        const payload = JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8"));
+        if (payload.version !== 1 || typeof payload.id !== "string" || payload.id.length === 0) {
+          return { valid: false, reason: "License payload is invalid." };
+        }
+        if (payload.expiresAt && (!Number.isFinite(Date.parse(payload.expiresAt)) || Date.parse(payload.expiresAt) < now.getTime())) {
+          return { valid: false, id: payload.id, expiresAt: payload.expiresAt, reason: "License has expired." };
+        }
+        if (payload.repo && expectedRepository && payload.repo.toLowerCase() !== expectedRepository.toLowerCase()) {
+          return { valid: false, id: payload.id, expiresAt: payload.expiresAt, reason: "License is for a different repository." };
+        }
+        return { valid: true, id: payload.id, expiresAt: payload.expiresAt };
+      } catch {
+        return { valid: false, reason: "License key could not be verified." };
+      }
+    }
+  }
+});
+
 // ../../packages/config/dist/index.js
 var require_dist = __commonJS({
   "../../packages/config/dist/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.defaultConfig = exports2.ConfigSchema = exports2.IgnorePatternSchema = exports2.ComplexityThresholdsSchema = void 0;
+    exports2.defaultConfig = exports2.ConfigSchema = exports2.IgnorePatternSchema = exports2.ComplexityThresholdsSchema = exports2.validateLicenseKey = void 0;
     exports2.loadConfig = loadConfig2;
     exports2.mergeConfig = mergeConfig;
-    exports2.validateLicenseKey = validateLicenseKey2;
     var zod_1 = require_zod();
     var node_fs_1 = require("node:fs");
     var node_path_1 = require("node:path");
     var js_yaml_1 = require_js_yaml();
+    var license_1 = require_license();
+    Object.defineProperty(exports2, "validateLicenseKey", { enumerable: true, get: function() {
+      return license_1.validateLicenseKey;
+    } });
     exports2.ComplexityThresholdsSchema = zod_1.z.object({
       cyclomatic: zod_1.z.number().int().positive().default(10),
       cognitive: zod_1.z.number().int().positive().default(15)
@@ -31121,14 +31159,11 @@ var require_dist = __commonJS({
         "node_modules",
         "dist",
         "build",
-        "lib",
         ".git",
         "coverage",
         ".next",
         "out",
         "*.config.*",
-        "*.test.*",
-        "*.spec.*",
         "*.d.ts"
       ]),
       extensions: zod_1.z.array(zod_1.z.string()).default([".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs"]),
@@ -31144,9 +31179,7 @@ var require_dist = __commonJS({
         annotateCode: zod_1.z.boolean().default(true)
       }).optional(),
       license: zod_1.z.object({
-        key: zod_1.z.string().optional(),
-        productId: zod_1.z.number().int().positive().optional(),
-        apiUrl: zod_1.z.string().url().optional()
+        key: zod_1.z.string().optional()
       }).optional()
     });
     exports2.defaultConfig = {
@@ -31155,14 +31188,11 @@ var require_dist = __commonJS({
         "node_modules",
         "dist",
         "build",
-        "lib",
         ".git",
         "coverage",
         ".next",
         "out",
         "*.config.*",
-        "*.test.*",
-        "*.spec.*",
         "*.d.ts"
       ],
       extensions: [".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs"],
@@ -31203,32 +31233,6 @@ var require_dist = __commonJS({
     }
     function mergeConfig(userConfig) {
       return exports2.ConfigSchema.parse({ ...exports2.defaultConfig, ...userConfig });
-    }
-    async function validateLicenseKey2(licenseKey, expectedProductId, apiUrl = "https://api.lemonsqueezy.com/v1/licenses/validate") {
-      const endpoint = new URL(apiUrl);
-      if (endpoint.protocol !== "https:" || endpoint.hostname !== "api.lemonsqueezy.com") {
-        throw new Error("License validation endpoint must use https://api.lemonsqueezy.com.");
-      }
-      const body = new URLSearchParams({ license_key: licenseKey });
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/x-www-form-urlencoded"
-        },
-        body,
-        signal: AbortSignal.timeout(1e4)
-      });
-      const typedResponse = response;
-      const payload = await typedResponse.json();
-      if (!typedResponse.ok || payload.valid !== true) {
-        return { valid: false, reason: payload.error ?? `License validation failed (${typedResponse.status}).` };
-      }
-      const productId = payload.meta?.product_id;
-      if (expectedProductId !== void 0 && productId !== expectedProductId) {
-        return { valid: false, productId, reason: "License key belongs to a different product." };
-      }
-      return { valid: true, productId };
     }
   }
 });
@@ -75954,13 +75958,13 @@ var require_dependency_graph = __commonJS({
         return node.value ?? "default";
       return "default";
     }
-    function buildDependencyGraph(rootDir, entryPoints = [], extensions = [".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs"], ignorePatterns = ["node_modules", "dist", "build", "lib", ".git", "coverage", ".next", "out"]) {
+    function buildDependencyGraph(rootDir, entryPoints = [], extensions = [".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs"], ignorePatterns = ["node_modules", "dist", "build", ".git", "coverage", ".next", "out"]) {
       const nodes = /* @__PURE__ */ new Map();
       const edges = /* @__PURE__ */ new Map();
       const visited = /* @__PURE__ */ new Set();
       const fileCache = /* @__PURE__ */ new Map();
+      const packageManifests = [];
       const workspacePackages = getWorkspacePackages(rootDir);
-      const normalize = (p) => (0, path_1.resolve)(rootDir, p).replace(/\\/g, "/");
       function findSourceFiles(dir) {
         const files = [];
         const entries = (0, fs_1.readdirSync)(dir, { withFileTypes: true });
@@ -75974,6 +75978,8 @@ var require_dependency_graph = __commonJS({
               files.push(...findSourceFiles(fullPath));
             }
           } else if (entry.isFile()) {
+            if (entry.name === "package.json")
+              packageManifests.push(fullPath);
             const ext = (0, path_1.extname)(entry.name);
             if (extensions.includes(ext)) {
               files.push(fullPath);
@@ -75983,6 +75989,15 @@ var require_dependency_graph = __commonJS({
         return files;
       }
       const allFiles = findSourceFiles(rootDir);
+      for (const manifestPath of packageManifests) {
+        try {
+          const manifest = JSON.parse((0, fs_1.readFileSync)(manifestPath, "utf8"));
+          if (typeof manifest.name === "string") {
+            workspacePackages.set(manifest.name, (0, path_1.relative)(rootDir, (0, path_1.dirname)(manifestPath)).replace(/\\/g, "/") || ".");
+          }
+        } catch {
+        }
+      }
       for (const filePath of allFiles) {
         const relPath = (0, path_1.relative)(rootDir, filePath).replace(/\\/g, "/");
         if (visited.has(relPath))
@@ -76033,13 +76048,64 @@ var require_dependency_graph = __commonJS({
           sourceNode.imports = [...importTargets];
       }
       const circularDependencies = findCircularDependencies(nodes, edges);
-      const finalEntryPoints = entryPoints.length > 0 ? entryPoints : findEntryPoints(nodes, edges);
+      const automaticEntries = allFiles.filter((filePath) => {
+        const segments = (0, path_1.relative)(rootDir, filePath).replace(/\\/g, "/").split("/");
+        return segments.some((segment) => ["test", "tests", "__tests__", "examples", "benchmarks", "scripts"].includes(segment));
+      }).map((filePath) => (0, path_1.relative)(rootDir, filePath).replace(/\\/g, "/"));
+      const sourceEntries = packageManifests.flatMap((manifestPath) => findPackageExportSources(manifestPath, rootDir, allFiles));
+      const normalizedExplicitEntries = entryPoints.map((entry) => (0, path_1.relative)(rootDir, (0, path_1.resolve)(rootDir, entry)).replace(/\\/g, "/"));
+      const finalEntryPoints = [.../* @__PURE__ */ new Set([...normalizedExplicitEntries, ...automaticEntries, ...sourceEntries])].filter((entry) => nodes.has(entry));
+      if (finalEntryPoints.length === 0)
+        finalEntryPoints.push(...findEntryPoints(nodes, edges));
+      for (const [path, node] of nodes)
+        node.isEntry = finalEntryPoints.includes(path);
       return {
         nodes,
         edges,
         circularDependencies,
         entryPoints: finalEntryPoints
       };
+    }
+    function findPackageExportSources(manifestPath, rootDir, allFiles) {
+      try {
+        let collect = function(value) {
+          if (typeof value === "string")
+            targets.push(value);
+          else if (Array.isArray(value))
+            value.forEach(collect);
+          else if (value && typeof value === "object")
+            Object.values(value).forEach(collect);
+        };
+        const manifest = JSON.parse((0, fs_1.readFileSync)(manifestPath, "utf8"));
+        if (manifest.exports === void 0)
+          return [];
+        const packageRoot = (0, path_1.dirname)(manifestPath);
+        const sourceFiles = allFiles.filter((filePath) => {
+          const relativePath = (0, path_1.relative)(packageRoot, filePath).replace(/\\/g, "/");
+          return relativePath.startsWith("src/");
+        });
+        const targets = [];
+        collect(manifest.exports);
+        const entries = /* @__PURE__ */ new Set();
+        for (const rawTarget of targets) {
+          if (!rawTarget.startsWith("./"))
+            continue;
+          let target = rawTarget.slice(2).replace(/\\/g, "/");
+          target = target.replace(/^(?:dist|lib|build)\//, "").replace(/^src\//, "");
+          const targetStem = target.replace(/\.(?:[cm]?js|jsx|tsx?)$/i, "");
+          const pattern = targetStem.includes("*") || targetStem.includes("?") ? new RegExp(`^${targetStem.split("").map((char) => char === "*" ? ".*" : char === "?" ? "." : /[.+^${}()|[\\]\\]/.test(char) ? `\\${char}` : char).join("")}$`) : void 0;
+          for (const sourceFile of sourceFiles) {
+            const sourceRelative = (0, path_1.relative)(packageRoot, sourceFile).replace(/\\/g, "/");
+            const sourceStem = sourceRelative.slice("src/".length).replace(/\.(?:[cm]?js|jsx|tsx?)$/i, "");
+            if (pattern && pattern.test(sourceStem) || !pattern && sourceStem === targetStem) {
+              entries.add((0, path_1.relative)(rootDir, sourceFile).replace(/\\/g, "/"));
+            }
+          }
+        }
+        return [...entries];
+      } catch {
+        return [];
+      }
     }
     function matchesIgnorePattern(pattern, relativePath, entryName) {
       const normalizedPattern = pattern.replace(/\\/g, "/");
@@ -76314,7 +76380,7 @@ var require_dependency_graph = __commonJS({
           }
         }
       }
-      return entries.slice(0, 10);
+      return entries;
     }
   }
 });
@@ -76521,6 +76587,113 @@ var require_graph = __commonJS({
   }
 });
 
+// ../../packages/core/dist/findings.js
+var require_findings = __commonJS({
+  "../../packages/core/dist/findings.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.collectFindings = collectFindings;
+    exports2.calculateHealthScore = calculateHealthScore;
+    exports2.newFindingsSince = newFindingsSince;
+    var HEALTH_CONFIDENCE_FLOOR = 0.7;
+    function collectFindings(files, graph, deadCode) {
+      const findings = [];
+      for (const file of files) {
+        for (const fn of file.functions) {
+          const symbol = `${fn.type}:${fn.name}`;
+          if (fn.cyclomatic > file.cyclomaticComplexity.threshold) {
+            findings.push({
+              ruleId: "complexity-cyclomatic",
+              file: file.path,
+              message: `${fn.name} has cyclomatic complexity ${fn.cyclomatic} (limit ${file.cyclomaticComplexity.threshold}).`,
+              confidence: 0.98,
+              fingerprint: `complexity-cyclomatic:${file.path}:${symbol}`,
+              metricValue: fn.cyclomatic
+            });
+          }
+          if (fn.cognitive > file.cognitiveComplexity.threshold) {
+            findings.push({
+              ruleId: "complexity-cognitive",
+              file: file.path,
+              message: `${fn.name} has cognitive complexity ${fn.cognitive} (limit ${file.cognitiveComplexity.threshold}).`,
+              confidence: 0.98,
+              fingerprint: `complexity-cognitive:${file.path}:${symbol}`,
+              metricValue: fn.cognitive
+            });
+          }
+        }
+      }
+      for (const cycle of graph.circularDependencies) {
+        const relatedFiles = [...new Set(cycle)].sort();
+        findings.push({
+          ruleId: "circular-dependency",
+          file: relatedFiles[0] ?? "",
+          relatedFiles,
+          message: `Circular dependency: ${cycle.join(" \u2192 ")}.`,
+          confidence: 0.98,
+          fingerprint: `circular-dependency:${relatedFiles.join("|")}`
+        });
+      }
+      for (const exp of deadCode.unusedExports) {
+        findings.push({
+          ruleId: "unused-export",
+          file: exp.file,
+          message: `Export ${exp.exportName} is not imported by reachable project code.`,
+          confidence: 0.65,
+          fingerprint: `unused-export:${exp.file}:${exp.exportName}`
+        });
+      }
+      for (const file of deadCode.unreachableFiles) {
+        findings.push({
+          ruleId: "unreachable-file",
+          file,
+          message: "File is not reachable from a detected entry point.",
+          confidence: 0.4,
+          fingerprint: `unreachable-file:${file}`
+        });
+      }
+      return findings;
+    }
+    function calculateHealthScore(findings) {
+      const trustedFindings = findings.filter((finding) => finding.confidence >= HEALTH_CONFIDENCE_FLOOR);
+      return Math.max(0, 100 - trustedFindings.length);
+    }
+    function newFindingsSince(current, baseline, changedFiles, renamedFiles = /* @__PURE__ */ new Map()) {
+      const baselineByFingerprint = /* @__PURE__ */ new Map();
+      for (const finding of baseline) {
+        const mapped = mapRenamedFinding(finding, renamedFiles);
+        baselineByFingerprint.set(mapped.fingerprint, mapped);
+      }
+      const changed = new Set(changedFiles.map((path) => path.replace(/\\/g, "/")));
+      return current.filter((finding) => {
+        const affectsChangedFile = changed.has(finding.file) || finding.relatedFiles?.some((file) => changed.has(file));
+        const oldFinding = baselineByFingerprint.get(finding.fingerprint);
+        const metricWorsened = finding.metricValue !== void 0 && oldFinding?.metricValue !== void 0 && finding.metricValue > oldFinding.metricValue;
+        return affectsChangedFile && finding.confidence >= HEALTH_CONFIDENCE_FLOOR && (!oldFinding || metricWorsened);
+      });
+    }
+    function mapRenamedFinding(finding, renamedFiles) {
+      const relatedFiles = finding.relatedFiles?.map((file) => renamedFiles.get(file) ?? file);
+      let fingerprint = finding.fingerprint;
+      if (finding.ruleId === "circular-dependency") {
+        const paths = fingerprint.slice("circular-dependency:".length).split("|").map((file) => renamedFiles.get(file) ?? file).sort();
+        fingerprint = `circular-dependency:${paths.join("|")}`;
+      } else {
+        const prefix = `${finding.ruleId}:${finding.file}:`;
+        if (fingerprint.startsWith(prefix)) {
+          fingerprint = `${finding.ruleId}:${renamedFiles.get(finding.file) ?? finding.file}:${fingerprint.slice(prefix.length)}`;
+        }
+      }
+      return {
+        ...finding,
+        file: renamedFiles.get(finding.file) ?? finding.file,
+        relatedFiles,
+        fingerprint
+      };
+    }
+  }
+});
+
 // ../../packages/core/dist/analyze.js
 var require_analyze = __commonJS({
   "../../packages/core/dist/analyze.js"(exports2) {
@@ -76531,13 +76704,14 @@ var require_analyze = __commonJS({
     var path_1 = require("path");
     var complexity_1 = require_complexity();
     var graph_1 = require_graph();
+    var findings_1 = require_findings();
     var DEFAULT_THRESHOLDS = {
       cyclomatic: 10,
       cognitive: 15
     };
     var EXTENSIONS = [".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs"];
     async function analyzeProject2(options) {
-      const { rootDir, entryPoints = [], thresholds = DEFAULT_THRESHOLDS, ignorePatterns = ["node_modules", "dist", "build", "lib", ".git", "coverage", ".next", "out"], extensions = EXTENSIONS } = options;
+      const { rootDir, entryPoints = [], thresholds = DEFAULT_THRESHOLDS, ignorePatterns = ["node_modules", "dist", "build", ".git", "coverage", ".next", "out"], extensions = EXTENSIONS } = options;
       const effectiveThresholds = {
         cyclomatic: thresholds.cyclomatic ?? DEFAULT_THRESHOLDS.cyclomatic,
         cognitive: thresholds.cognitive ?? DEFAULT_THRESHOLDS.cognitive
@@ -76558,9 +76732,9 @@ var require_analyze = __commonJS({
         const lines = code.split("\n").length;
         totalLines += lines;
         const cyclomaticDetails = (0, complexity_1.calculateCyclomaticComplexityPerFunction)(code);
-        const fileCyclomatic = (0, complexity_1.calculateFileCyclomaticComplexity)(code);
         const cognitiveDetails = (0, complexity_1.calculateCognitiveComplexityPerFunction)(code);
-        const fileCognitive = (0, complexity_1.calculateFileCognitiveComplexity)(code);
+        const cyclomaticScore = cyclomaticDetails.reduce((max, detail) => Math.max(max, detail.complexity), 0);
+        const cognitiveScore = cognitiveDetails.reduce((max, detail) => Math.max(max, detail.cognitiveComplexity), 0);
         const functions = [];
         const funcMap = /* @__PURE__ */ new Map();
         for (const d of cyclomaticDetails) {
@@ -76603,15 +76777,15 @@ var require_analyze = __commonJS({
         }
         const classes = [];
         const cyclomaticResult = {
-          score: fileCyclomatic,
+          score: cyclomaticScore,
           threshold: effectiveThresholds.cyclomatic,
-          exceeded: fileCyclomatic > effectiveThresholds.cyclomatic,
+          exceeded: cyclomaticDetails.some((detail) => detail.complexity > effectiveThresholds.cyclomatic),
           details: cyclomaticDetails
         };
         const cognitiveResult = {
-          score: fileCognitive,
+          score: cognitiveScore,
           threshold: effectiveThresholds.cognitive,
-          exceeded: fileCognitive > effectiveThresholds.cognitive,
+          exceeded: cognitiveDetails.some((detail) => detail.cognitiveComplexity > effectiveThresholds.cognitive),
           details: cognitiveDetails
         };
         if (cyclomaticResult.exceeded || cognitiveResult.exceeded) {
@@ -76628,6 +76802,7 @@ var require_analyze = __commonJS({
       }
       const graph = (0, graph_1.buildDependencyGraph)(rootDir, entryPoints, extensions, ignorePatterns);
       const deadCode = (0, graph_1.findDeadCode)(graph);
+      const findings = (0, findings_1.collectFindings)(fileAnalyses, graph, deadCode);
       const summary = {
         totalFiles: files.length,
         totalLines,
@@ -76640,12 +76815,14 @@ var require_analyze = __commonJS({
         circularDependencies: graph.circularDependencies.length,
         deadExports: deadCode.summary.unusedExports,
         unreachableFiles: deadCode.summary.unreachableFiles,
-        filesExceedingThreshold
+        filesExceedingThreshold,
+        healthScore: (0, findings_1.calculateHealthScore)(findings)
       };
       return {
         files: fileAnalyses,
         graph,
         deadCode,
+        findings,
         summary,
         timestamp: (/* @__PURE__ */ new Date()).toISOString()
       };
@@ -76694,6 +76871,158 @@ var require_analyze = __commonJS({
   }
 });
 
+// ../../packages/core/dist/gate.js
+var require_gate = __commonJS({
+  "../../packages/core/dist/gate.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.analyzeSince = analyzeSince2;
+    exports2.filterToNewFindings = filterToNewFindings2;
+    var node_child_process_1 = require("node:child_process");
+    var node_fs_1 = require("node:fs");
+    var node_os_1 = require("node:os");
+    var node_path_1 = require("node:path");
+    var analyze_1 = require_analyze();
+    var findings_1 = require_findings();
+    async function analyzeSince2(options, baselineRef) {
+      const repositoryRoot = execGit(options.rootDir, ["rev-parse", "--show-toplevel"]).trim();
+      const baselineCommit = execGit(repositoryRoot, ["merge-base", baselineRef, "HEAD"]).trim();
+      const targetRelativePath = (0, node_path_1.relative)(repositoryRoot, (0, node_path_1.resolve)(options.rootDir)).replace(/\\/g, "/");
+      const changedPaths = /* @__PURE__ */ new Set();
+      const renamedPaths = /* @__PURE__ */ new Map();
+      for (const line of execGit(repositoryRoot, ["diff", "--name-status", "--find-renames", "--diff-filter=ACMRTUXB", baselineCommit, "--"]).split(/\r?\n/)) {
+        const [status, firstPath, secondPath] = line.split("	");
+        if (!status || !firstPath)
+          continue;
+        if ((status.startsWith("R") || status.startsWith("C")) && secondPath) {
+          renamedPaths.set(firstPath.replace(/\\/g, "/"), secondPath.replace(/\\/g, "/"));
+          changedPaths.add(secondPath.replace(/\\/g, "/"));
+        } else if (status !== "D") {
+          changedPaths.add(firstPath.replace(/\\/g, "/"));
+        }
+      }
+      for (const path of execGit(repositoryRoot, ["ls-files", "--others", "--exclude-standard"]).split(/\r?\n/).filter(Boolean)) {
+        changedPaths.add(path.replace(/\\/g, "/"));
+      }
+      const toTargetPath = (path) => {
+        if (!targetRelativePath || targetRelativePath === ".")
+          return path;
+        return path.startsWith(`${targetRelativePath}/`) ? path.slice(targetRelativePath.length + 1) : "";
+      };
+      const changedFiles = [...changedPaths].map(toTargetPath).filter(Boolean);
+      const targetRenames = /* @__PURE__ */ new Map();
+      for (const [oldPath, newPath] of renamedPaths) {
+        const oldTargetPath = toTargetPath(oldPath);
+        const newTargetPath = toTargetPath(newPath);
+        if (oldTargetPath && newTargetPath)
+          targetRenames.set(oldTargetPath, newTargetPath);
+      }
+      const current = await (0, analyze_1.analyzeProject)(options);
+      const tempParent = (0, node_fs_1.mkdtempSync)((0, node_path_1.join)((0, node_os_1.tmpdir)(), "codegate-baseline-"));
+      const worktreePath = (0, node_path_1.join)(tempParent, (0, node_path_1.basename)(repositoryRoot) || "repo");
+      let worktreeAdded = false;
+      try {
+        execGit(repositoryRoot, ["worktree", "add", "--quiet", "--detach", worktreePath, baselineCommit]);
+        worktreeAdded = true;
+        const baseline = await (0, analyze_1.analyzeProject)({ ...options, rootDir: worktreePath });
+        return {
+          analysis: current,
+          baselineRef,
+          baselineCommit,
+          changedFiles,
+          newFindings: (0, findings_1.newFindingsSince)(current.findings, baseline.findings, changedFiles, targetRenames)
+        };
+      } finally {
+        if (worktreeAdded) {
+          try {
+            execGit(repositoryRoot, ["worktree", "remove", "--force", worktreePath]);
+          } catch {
+          }
+        }
+        (0, node_fs_1.rmSync)(tempParent, { recursive: true, force: true });
+      }
+    }
+    function filterToNewFindings2(analysis, findings) {
+      const newByFile = /* @__PURE__ */ new Map();
+      for (const finding of findings) {
+        if (finding.ruleId !== "complexity-cyclomatic" && finding.ruleId !== "complexity-cognitive")
+          continue;
+        const symbol = finding.fingerprint.slice(`${finding.ruleId}:${finding.file}:`.length);
+        const key = `${finding.ruleId}:${symbol}`;
+        const fileSymbols = newByFile.get(finding.file) ?? /* @__PURE__ */ new Set();
+        fileSymbols.add(key);
+        newByFile.set(finding.file, fileSymbols);
+      }
+      const files = analysis.files.flatMap((file) => {
+        const symbols = newByFile.get(file.path);
+        if (!symbols)
+          return [];
+        const functions = file.functions.filter((fn) => symbols.has(`complexity-cyclomatic:${fn.type}:${fn.name}`) || symbols.has(`complexity-cognitive:${fn.type}:${fn.name}`));
+        const cyclomaticDetails = file.cyclomaticComplexity.details.filter((detail) => symbols.has(`complexity-cyclomatic:${detail.type === "class" || detail.type === "block" ? "function" : detail.type}:${detail.name}`));
+        const cognitiveDetails = file.cognitiveComplexity.details.filter((detail) => symbols.has(`complexity-cognitive:${detail.type === "class" || detail.type === "block" ? "function" : detail.type}:${detail.name}`));
+        const cyclomaticExceeded = findings.some((finding) => finding.file === file.path && finding.ruleId === "complexity-cyclomatic");
+        const cognitiveExceeded = findings.some((finding) => finding.file === file.path && finding.ruleId === "complexity-cognitive");
+        return [{
+          ...file,
+          functions,
+          cyclomaticComplexity: {
+            ...file.cyclomaticComplexity,
+            score: cyclomaticDetails.reduce((max, detail) => Math.max(max, detail.complexity), 0),
+            exceeded: cyclomaticExceeded,
+            details: cyclomaticDetails
+          },
+          cognitiveComplexity: {
+            ...file.cognitiveComplexity,
+            score: cognitiveDetails.reduce((max, detail) => Math.max(max, detail.cognitiveComplexity), 0),
+            exceeded: cognitiveExceeded,
+            details: cognitiveDetails
+          }
+        }];
+      });
+      const cycles = analysis.graph.circularDependencies.filter((cycle) => {
+        const paths = [...new Set(cycle)].sort();
+        return findings.some((finding) => finding.ruleId === "circular-dependency" && finding.fingerprint === `circular-dependency:${paths.join("|")}`);
+      });
+      const unusedExports = analysis.deadCode.unusedExports.filter((exp) => findings.some((finding) => finding.ruleId === "unused-export" && finding.file === exp.file && finding.fingerprint.endsWith(`:${exp.exportName}`)));
+      const unreachableFiles = analysis.deadCode.unreachableFiles.filter((file) => findings.some((finding) => finding.ruleId === "unreachable-file" && finding.file === file));
+      const totalFunctions = files.reduce((sum, file) => sum + file.functions.length, 0);
+      const filesExceedingThreshold = files.filter((file) => file.cyclomaticComplexity.exceeded || file.cognitiveComplexity.exceeded).length;
+      return {
+        ...analysis,
+        files,
+        graph: { ...analysis.graph, circularDependencies: cycles },
+        deadCode: {
+          unusedExports,
+          unreachableFiles,
+          summary: {
+            totalExports: analysis.deadCode.summary.totalExports,
+            unusedExports: unusedExports.length,
+            unreachableFiles: unreachableFiles.length
+          }
+        },
+        findings,
+        summary: {
+          ...analysis.summary,
+          totalFiles: files.length,
+          totalFunctions,
+          circularDependencies: cycles.length,
+          deadExports: unusedExports.length,
+          unreachableFiles: unreachableFiles.length,
+          filesExceedingThreshold
+        }
+      };
+    }
+    function execGit(cwd, args) {
+      try {
+        return (0, node_child_process_1.execFileSync)("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        throw new Error(`Could not run git ${args[0] ?? "command"} in ${cwd}: ${detail}`);
+      }
+    }
+  }
+});
+
 // ../../packages/core/dist/index.js
 var require_dist2 = __commonJS({
   "../../packages/core/dist/index.js"(exports2) {
@@ -76719,6 +77048,8 @@ var require_dist2 = __commonJS({
     __exportStar(require_complexity(), exports2);
     __exportStar(require_graph(), exports2);
     __exportStar(require_analyze(), exports2);
+    __exportStar(require_findings(), exports2);
+    __exportStar(require_gate(), exports2);
   }
 });
 
@@ -76991,6 +77322,8 @@ var require_markdown = __commonJS({
       md += `| Unreachable Files | ${summary.unreachableFiles} |
 `;
       md += `| Files Exceeding Threshold | ${summary.filesExceedingThreshold} |
+`;
+      md += `| Health Score | ${summary.healthScore}/100 |
 
 `;
       const cyclomaticThreshold = files[0]?.cyclomaticComplexity.threshold ?? 10;
@@ -77198,30 +77531,34 @@ async function main() {
     cyclomatic: readPositiveInteger(input("threshold-cyclomatic"), config.thresholds?.cyclomatic ?? 10),
     cognitive: readPositiveInteger(input("threshold-cognitive"), config.thresholds?.cognitive ?? 15)
   };
-  const analysis = await (0, import_core.analyzeProject)({
+  const analysisOptions = {
     rootDir,
     thresholds,
     entryPoints: config.entryPoints,
     ignorePatterns: config.ignorePatterns,
     extensions: config.extensions
-  });
+  };
   const token = input("github-token") || process.env.GITHUB_TOKEN || "";
   const repository = process.env.GITHUB_REPOSITORY ?? "";
   const [owner, repo] = repository.split("/");
   if (!owner || !repo) throw new Error("GITHUB_REPOSITORY must contain owner/repo.");
   const event = readEvent();
-  if (await isPrivateRepository(event, owner, repo, token)) {
+  const isPrivate = await isPrivateRepository(event, owner, repo, token);
+  const publicKey = process.env.LICENSE_PUBLIC_KEY;
+  if (isPrivate && publicKey) {
     const licenseKey = input("license-key") || process.env.CODEGATE_LICENSE_KEY || config.license?.key || "";
-    const productIdInput = input("license-product-id") || process.env.CODEGATE_LEMONSQUEEZY_PRODUCT_ID || "";
-    const productId = productIdInput ? Number.parseInt(productIdInput, 10) : config.license?.productId;
     if (!licenseKey) throw new Error("Private repositories require a CodeGate Pro license key.");
-    if (!productId || !Number.isInteger(productId)) {
-      throw new Error("Set license-product-id to the CodeGate Lemon Squeezy product ID.");
-    }
-    const license = await (0, import_config.validateLicenseKey)(licenseKey, productId, config.license?.apiUrl);
+    const license = (0, import_config.validateLicenseKey)(licenseKey, publicKey, repository);
     if (!license.valid) throw new Error(`CodeGate Pro license validation failed: ${license.reason ?? "invalid license"}`);
   }
+  const baseBranch = process.env.GITHUB_BASE_REF;
+  const baselineRef = input("since") || (process.env.GITHUB_EVENT_NAME === "pull_request" && baseBranch ? `origin/${baseBranch}` : "");
+  const ratchet = baselineRef ? await (0, import_core.analyzeSince)(analysisOptions, baselineRef) : void 0;
+  const analysis = ratchet ? (0, import_core.filterToNewFindings)(ratchet.analysis, ratchet.newFindings) : await (0, import_core.analyzeProject)(analysisOptions);
   const markdown = (0, import_reporters.generateMarkdownReport)(analysis);
+  const prMarkdown = ratchet ? `**Ratchet baseline:** \`${ratchet.baselineRef}\` \xB7 ${ratchet.newFindings.length} new high-confidence findings \xB7 health ${ratchet.analysis.summary.healthScore}/100
+
+${markdown}` : markdown;
   const sarif = (0, import_reporters.generateSarifReport)(analysis);
   const sarifPath = (0, import_node_path.resolve)(process.env.RUNNER_TEMP || process.cwd(), "codegate-results.sarif");
   (0, import_node_fs.mkdirSync)((0, import_node_path.resolve)(sarifPath, ".."), { recursive: true });
@@ -77232,16 +77569,16 @@ async function main() {
   }
   if (input("comment-on-pr") !== "false" && process.env.GITHUB_EVENT_NAME === "pull_request" && event.pull_request?.number) {
     if (!token) throw new Error("github-token is required to comment on pull requests.");
-    await upsertComment(owner, repo, event.pull_request.number, token, markdown);
+    await upsertComment(owner, repo, event.pull_request.number, token, prMarkdown);
   }
   reportWarnings(sarif);
   const summary = analysis.summary;
-  const summaryText = `${summary.totalFiles} files, ${summary.totalFunctions} functions, ${summary.filesExceedingThreshold} files over thresholds, ${summary.circularDependencies} dependency cycles.`;
+  const summaryText = ratchet ? `${summary.totalFiles} changed finding files, ${ratchet.changedFiles.length} changed files, ${ratchet.newFindings.length} new high-confidence findings, health ${ratchet.analysis.summary.healthScore}/100.` : `${summary.totalFiles} files, ${summary.totalFunctions} functions, ${summary.filesExceedingThreshold} files over thresholds, ${summary.circularDependencies} dependency cycles, health ${summary.healthScore}/100.`;
   setOutput2("summary", summaryText);
   setOutput2("sarif-file", sarifPath);
   process.stdout.write(`${summaryText}
 `);
-  if (input("fail-on-threshold") !== "false" && (summary.filesExceedingThreshold > 0 || summary.circularDependencies > 0)) {
+  if (input("fail-on-threshold") !== "false" && (ratchet ? ratchet.newFindings.length > 0 : summary.filesExceedingThreshold > 0 || summary.circularDependencies > 0)) {
     throw new Error("CodeGate found complexity threshold violations or circular dependencies.");
   }
 }

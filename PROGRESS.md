@@ -226,3 +226,36 @@
 - [ ] Configure Lemon Squeezy products & webhooks
 - [ ] Deploy landing page to Vercel/Cloudflare Pages
 - [ ] Add GitHub Sponsors / funding links
+
+---
+
+## Critical repair phase (2027-01-02)
+
+Earlier product and licensing notes in this file describe the first prototype; this section records the current implementation and supersedes its Lemon Squeezy and paid-plan references.
+
+### P0 reachability and cleanup
+- Test, example, benchmark, and script folders are automatic entry points.
+- Root and nested package `exports` map built output patterns back to `src/`; nested package names resolve to source files.
+- Removed test-file and `lib/` default exclusions so test and library source is included in analysis.
+- Removed `demo-bad-code/`, `full_code.txt`, and `report.json`; `.npm-cache/` and `.turbo/` are removed from the working tree and ignored going forward.
+
+### Ratchet and health score
+- Added CLI `--since <ref>` and `--baseline <ref>` options. The gate compares current findings against an isolated baseline worktree and reports new high-confidence findings in changed files.
+- Pull request Actions compare against `origin/<base branch>` and the workflow fetches full history for the comparison.
+- Renamed files retain baseline findings; an increased complexity metric counts as a new finding.
+- Health score ranges from 0 to 100 and subtracts one point for each finding with confidence of at least 0.7.
+- Complexity limits are evaluated per function.
+
+### Offline licensing
+- Replaced Lemon Squeezy API checks with local Ed25519 signature verification.
+- Added `scripts/license-keys.mjs` for key-pair and signed license generation. Public repositories are free; private repositories require a license only when `LICENSE_PUBLIC_KEY` is configured.
+- Updated the Action, README, docs page, and landing page to match the offline license behavior.
+
+### Verification
+- `npm run build`: six workspaces succeeded with no TypeScript errors.
+- `npm test`: 41 tests passed (35 core, 6 config).
+- `npm run build:landing`: production build and TypeScript check passed.
+- CLI smoke check: `analyze packages/core --since HEAD` completed and displayed ratchet results.
+- License smoke check: generated an Ed25519 pair, signed a repo-scoped key, and verified it locally.
+- On this Windows host, Vitest's default `%TEMP%` directory failed with `EPERM`; the passing test run used a temporary directory inside the workspace.
+- Real GitHub Actions PR/SARIF/license verification remains outstanding.

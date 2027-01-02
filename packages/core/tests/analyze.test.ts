@@ -48,6 +48,7 @@ describe('Project Analysis Integration', () => {
     expect(result.summary.circularDependencies).toBe(0);
     expect(result.summary.unreachableFiles).toBe(2);
     expect(result.summary.deadExports).toBeGreaterThanOrEqual(0);
+    expect(result.summary.healthScore).toBe(100);
 
     const indexFile = result.files.find(f => f.path === 'index.js');
     expect(indexFile).toBeDefined();
@@ -62,6 +63,23 @@ describe('Project Analysis Integration', () => {
     });
 
     expect(result.summary.filesExceedingThreshold).toBeGreaterThan(0);
+  });
+
+  it('applies complexity thresholds per function instead of summing small functions', async () => {
+    const filePath = join(testDir, 'many-small-functions.js');
+    writeFileSync(filePath, 'export function one() { return 1; }\nexport function two() { return 2; }');
+    try {
+      const result = await analyzeProject({
+        rootDir: testDir,
+        entryPoints: ['many-small-functions.js'],
+        thresholds: { cyclomatic: 1, cognitive: 15 },
+      });
+      const file = result.files.find(candidate => candidate.path === 'many-small-functions.js');
+      expect(file?.cyclomaticComplexity.score).toBe(1);
+      expect(file?.cyclomaticComplexity.exceeded).toBe(false);
+    } finally {
+      rmSync(filePath, { force: true });
+    }
   });
 
   it('applies wildcard ignore patterns to analysis and dependency graph traversal', async () => {

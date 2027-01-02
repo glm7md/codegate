@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import * as core from '@actions/core';
 import * as github from '@actions/github';
 import { loadConfig, validateLicenseKey } from '@codegate/config';
-import { analyzeProject } from '@codegate/core';
+import { analyzeProject, analyzeSince, filterToNewFindings } from '@codegate/core';
 import { generateMarkdownReport, generateSarifReport } from '@codegate/reporters';
 
 interface GitHubEvent {
@@ -140,13 +140,13 @@ async function main(): Promise<void> {
     cyclomatic: readPositiveInteger(input('threshold-cyclomatic'), config.thresholds?.cyclomatic ?? 10),
     cognitive: readPositiveInteger(input('threshold-cognitive'), config.thresholds?.cognitive ?? 15),
   };
-  const analysis = await analyzeProject({
+  const analysisOptions = {
     rootDir,
     thresholds,
     entryPoints: config.entryPoints,
     ignorePatterns: config.ignorePatterns,
     extensions: config.extensions,
-  });
+  };
 
   const token = input('github-token') || process.env.GITHUB_TOKEN || '';
   const repository = process.env.GITHUB_REPOSITORY ?? '';
@@ -154,19 +154,26 @@ async function main(): Promise<void> {
   if (!owner || !repo) throw new Error('GITHUB_REPOSITORY must contain owner/repo.');
   const event = readEvent();
 
-  if (await isPrivateRepository(event, owner, repo, token)) {
+  const isPrivate = await isPrivateRepository(event, owner, repo, token);
+  const publicKey = process.env.LICENSE_PUBLIC_KEY;
+  if (isPrivate && publicKey) {
     const licenseKey = input('license-key') || process.env.CODEGATE_LICENSE_KEY || config.license?.key || '';
-    const productIdInput = input('license-product-id') || process.env.CODEGATE_LEMONSQUEEZY_PRODUCT_ID || '';
-    const productId = productIdInput ? Number.parseInt(productIdInput, 10) : config.license?.productId;
     if (!licenseKey) throw new Error('Private repositories require a CodeGate Pro license key.');
-    if (!productId || !Number.isInteger(productId)) {
-      throw new Error('Set license-product-id to the CodeGate Lemon Squeezy product ID.');
-    }
-    const license = await validateLicenseKey(licenseKey, productId, config.license?.apiUrl);
+    const license = validateLicenseKey(licenseKey, publicKey, repository);
     if (!license.valid) throw new Error(`CodeGate Pro license validation failed: ${license.reason ?? 'invalid license'}`);
   }
 
+  const baseBranch = process.env.GITHUB_BASE_REF;
+  const baselineRef = input('since') || (process.env.GITHUB_EVENT_NAME === 'pull_request' && baseBranch ? `origin/${baseBranch}` : '');
+  const ratchet = baselineRef ? await analyzeSince(analysisOptions, baselineRef) : undefined;
+  const analysis = ratchet
+    ? filterToNewFindings(ratchet.analysis, ratchet.newFindings)
+    : await analyzeProject(analysisOptions);
+
   const markdown = generateMarkdownReport(analysis);
+  const prMarkdown = ratchet
+    ? `**Ratchet baseline:** \`${ratchet.baselineRef}\` · ${ratchet.newFindings.length} new high-confidence findings · health ${ratchet.analysis.summary.healthScore}/100\n\n${markdown}`
+    : markdown;
   const sarif = generateSarifReport(analysis);
   const sarifPath = resolve(process.env.RUNNER_TEMP || process.cwd(), 'codegate-results.sarif');
   mkdirSync(resolve(sarifPath, '..'), { recursive: true });
@@ -179,17 +186,21 @@ async function main(): Promise<void> {
 
   if (input('comment-on-pr') !== 'false' && process.env.GITHUB_EVENT_NAME === 'pull_request' && event.pull_request?.number) {
     if (!token) throw new Error('github-token is required to comment on pull requests.');
-    await upsertComment(owner, repo, event.pull_request.number, token, markdown);
+    await upsertComment(owner, repo, event.pull_request.number, token, prMarkdown);
   }
 
   reportWarnings(sarif);
   const summary = analysis.summary;
-  const summaryText = `${summary.totalFiles} files, ${summary.totalFunctions} functions, ${summary.filesExceedingThreshold} files over thresholds, ${summary.circularDependencies} dependency cycles.`;
+  const summaryText = ratchet
+    ? `${summary.totalFiles} changed finding files, ${ratchet.changedFiles.length} changed files, ${ratchet.newFindings.length} new high-confidence findings, health ${ratchet.analysis.summary.healthScore}/100.`
+    : `${summary.totalFiles} files, ${summary.totalFunctions} functions, ${summary.filesExceedingThreshold} files over thresholds, ${summary.circularDependencies} dependency cycles, health ${summary.healthScore}/100.`;
   setOutput('summary', summaryText);
   setOutput('sarif-file', sarifPath);
   process.stdout.write(`${summaryText}\n`);
 
-  if (input('fail-on-threshold') !== 'false' && (summary.filesExceedingThreshold > 0 || summary.circularDependencies > 0)) {
+  if (input('fail-on-threshold') !== 'false' && (ratchet
+    ? ratchet.newFindings.length > 0
+    : summary.filesExceedingThreshold > 0 || summary.circularDependencies > 0)) {
     throw new Error('CodeGate found complexity threshold violations or circular dependencies.');
   }
 }

@@ -39,15 +39,14 @@ export function buildDependencyGraph(
   rootDir: string,
   entryPoints: string[] = [],
   extensions: string[] = ['.js', '.ts', '.jsx', '.tsx', '.mjs', '.cjs'],
-  ignorePatterns: string[] = ['node_modules', 'dist', 'build', 'lib', '.git', 'coverage', '.next', 'out']
+  ignorePatterns: string[] = ['node_modules', 'dist', 'build', '.git', 'coverage', '.next', 'out']
 ): DependencyGraph {
   const nodes = new Map<string, DependencyNode>();
   const edges = new Map<string, Set<string>>();
   const visited = new Set<string>();
   const fileCache = new Map<string, ModuleInfo>();
+  const packageManifests: string[] = [];
   const workspacePackages = getWorkspacePackages(rootDir);
-
-  const normalize = (p: string) => resolve(rootDir, p).replace(/\\/g, '/');
 
   function findSourceFiles(dir: string): string[] {
     const files: string[] = [];
@@ -61,6 +60,7 @@ export function buildDependencyGraph(
           files.push(...findSourceFiles(fullPath));
         }
       } else if (entry.isFile()) {
+        if (entry.name === 'package.json') packageManifests.push(fullPath);
         const ext = extname(entry.name);
         if (extensions.includes(ext)) {
           files.push(fullPath);
@@ -71,6 +71,16 @@ export function buildDependencyGraph(
   }
 
   const allFiles = findSourceFiles(rootDir);
+  for (const manifestPath of packageManifests) {
+    try {
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { name?: unknown };
+      if (typeof manifest.name === 'string') {
+        workspacePackages.set(manifest.name, relative(rootDir, dirname(manifestPath)).replace(/\\/g, '/') || '.');
+      }
+    } catch {
+      // A malformed nested manifest should not stop analysis of the rest of the project.
+    }
+  }
 
   for (const filePath of allFiles) {
     const relPath = relative(rootDir, filePath).replace(/\\/g, '/');
@@ -124,7 +134,20 @@ export function buildDependencyGraph(
   }
 
   const circularDependencies = findCircularDependencies(nodes, edges);
-  const finalEntryPoints = entryPoints.length > 0 ? entryPoints : findEntryPoints(nodes, edges);
+  const automaticEntries = allFiles.filter(filePath => {
+    const segments = relative(rootDir, filePath).replace(/\\/g, '/').split('/');
+    return segments.some(segment => ['test', 'tests', '__tests__', 'examples', 'benchmarks', 'scripts'].includes(segment));
+  }).map(filePath => relative(rootDir, filePath).replace(/\\/g, '/'));
+  const sourceEntries = packageManifests.flatMap(manifestPath =>
+    findPackageExportSources(manifestPath, rootDir, allFiles)
+  );
+  const normalizedExplicitEntries = entryPoints.map(entry =>
+    relative(rootDir, resolve(rootDir, entry)).replace(/\\/g, '/')
+  );
+  const finalEntryPoints = [...new Set([...normalizedExplicitEntries, ...automaticEntries, ...sourceEntries])]
+    .filter(entry => nodes.has(entry));
+  if (finalEntryPoints.length === 0) finalEntryPoints.push(...findEntryPoints(nodes, edges));
+  for (const [path, node] of nodes) node.isEntry = finalEntryPoints.includes(path);
 
   return {
     nodes,
@@ -132,6 +155,47 @@ export function buildDependencyGraph(
     circularDependencies,
     entryPoints: finalEntryPoints,
   };
+}
+
+function findPackageExportSources(manifestPath: string, rootDir: string, allFiles: string[]): string[] {
+  try {
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { exports?: unknown };
+    if (manifest.exports === undefined) return [];
+    const packageRoot = dirname(manifestPath);
+    const sourceFiles = allFiles.filter(filePath => {
+      const relativePath = relative(packageRoot, filePath).replace(/\\/g, '/');
+      return relativePath.startsWith('src/');
+    });
+    const targets: string[] = [];
+    function collect(value: unknown): void {
+      if (typeof value === 'string') targets.push(value);
+      else if (Array.isArray(value)) value.forEach(collect);
+      else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+    }
+    collect(manifest.exports);
+
+    const entries = new Set<string>();
+    for (const rawTarget of targets) {
+      if (!rawTarget.startsWith('./')) continue;
+      let target = rawTarget.slice(2).replace(/\\/g, '/');
+      target = target.replace(/^(?:dist|lib|build)\//, '').replace(/^src\//, '');
+      const targetStem = target.replace(/\.(?:[cm]?js|jsx|tsx?)$/i, '');
+      const pattern = targetStem.includes('*') || targetStem.includes('?')
+        ? new RegExp(`^${targetStem.split('').map(char => char === '*' ? '.*' : char === '?' ? '.' : /[.+^${}()|[\\]\\]/.test(char) ? `\\${char}` : char).join('')}$`)
+        : undefined;
+
+      for (const sourceFile of sourceFiles) {
+        const sourceRelative = relative(packageRoot, sourceFile).replace(/\\/g, '/');
+        const sourceStem = sourceRelative.slice('src/'.length).replace(/\.(?:[cm]?js|jsx|tsx?)$/i, '');
+        if ((pattern && pattern.test(sourceStem)) || (!pattern && sourceStem === targetStem)) {
+          entries.add(relative(rootDir, sourceFile).replace(/\\/g, '/'));
+        }
+      }
+    }
+    return [...entries];
+  } catch {
+    return [];
+  }
 }
 
 function matchesIgnorePattern(pattern: string, relativePath: string, entryName: string): boolean {
@@ -449,5 +513,5 @@ function findEntryPoints(
     }
   }
 
-  return entries.slice(0, 10);
+  return entries;
 }

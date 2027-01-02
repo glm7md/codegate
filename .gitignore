@@ -7,6 +7,12 @@ lib/
 .next/
 out/
 coverage/
+.npm-cache/
+.turbo/
+.test-tmp/
+full_code.txt
+clean_code.txt
+report.json
 .env
 .env.*
 !.env.example

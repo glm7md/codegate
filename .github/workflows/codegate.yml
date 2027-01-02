@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,12 +37,13 @@ jobs:
 
       - name: Run CodeGate
         uses: ./
+        env:
+          LICENSE_PUBLIC_KEY: ${{ vars.LICENSE_PUBLIC_KEY }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           threshold-cyclomatic: '10'
           threshold-cognitive: '15'
-          fail-on-threshold: 'false'
+          fail-on-threshold: 'true'
           upload-sarif: 'true'
           comment-on-pr: 'true'
           license-key: ${{ secrets.CODEGATE_LICENSE_KEY }}
-          license-product-id: ${{ secrets.CODEGATE_LEMONSQUEEZY_PRODUCT_ID }}

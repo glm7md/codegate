@@ -17,7 +17,7 @@
 | **Zero-config CLI** | ✅ `npx codegate` | ❌ | ❌ |
 | **GitHub Action** | ✅ SARIF + PR comments | ✅ | ✅ |
 | **Free for public repos** | ✅ Forever | ✅ | ❌ |
-| **Private repos** | $10/repo/mo | N/A | $$$ |
+| **Private repos** | Free by default; offline signed key is optional | N/A | $$$ |
 
 ## Quick Start
 
@@ -32,13 +32,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: glm7md/codegate@v1
+        env:
+          LICENSE_PUBLIC_KEY: ${{ vars.LICENSE_PUBLIC_KEY }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           threshold-cyclomatic: '10'
           threshold-cognitive: '15'
           fail-on-threshold: 'true'
 ```
+
+Pull requests use their base branch as a ratchet baseline in the Action. For local checks, pass a Git ref explicitly:
+
+```bash
+codegate analyze . --since main
+# --baseline is an alias for --since
+```
+
+The ratchet compares findings against the baseline and emits only new high-confidence findings in changed files. The health score starts at 100 and subtracts one point per finding with confidence of at least 0.7; lower-confidence dead-code findings do not affect it.
 
 ### CLI (Local Development)
 
@@ -70,8 +83,8 @@ thresholds:
 ignorePatterns:
   - node_modules
   - dist
-  - '*.test.ts'
-  - '*.spec.ts'
+  - '*.config.*'
+  - '*.d.ts'
 entryPoints:
   - src/index.ts
   - src/cli.ts
@@ -80,6 +93,20 @@ githubAction:
   commentOnPR: true
   annotateCode: true
 ```
+
+Test, example, benchmark, and script directories are entry points automatically. Package `exports` targets are mapped back to matching files under each package's `src/` directory.
+
+## Offline licenses
+
+Public repositories are always free. Private repositories are also free unless `LICENSE_PUBLIC_KEY` is configured for the Action. When it is configured, provide a signed key with the `license-key` input. The Action verifies Ed25519 signatures locally and does not contact a license API.
+
+Generate an Ed25519 key pair with `node scripts/license-keys.mjs --generate-keypair`. Keep the private signing key offline. Set a repository Actions variable named `LICENSE_PUBLIC_KEY` and pass it through the step's `env` block as shown above. Sign repository-scoped keys with:
+
+```bash
+CODEGATE_LICENSE_PRIVATE_KEY="$(cat private-key.pem)" node scripts/license-keys.mjs --id customer-123 --repo owner/name
+```
+
+Pass the resulting token as the `CODEGATE_LICENSE_KEY` secret (or the Action's `license-key` input). Keys may include an `--expires YYYY-MM-DD` date.
 
 ## Output Formats
 
@@ -163,7 +190,7 @@ npm run format
 
 ### Phase 2 - Productization
 - [x] Config file loading (YAML)
-- [x] License validation (Lemon Squeezy)
+- [x] Offline signed license validation
 - [x] npm and GitHub Marketplace release files prepared
 - [x] Landing page and documentation
 
